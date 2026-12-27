@@ -1,0 +1,499 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Krikbuzz Live | Cricket Centre</title>
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: #08111f;
+  color: #ffffff;
+}
+
+header {
+  background: #101d30;
+  padding: 20px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #263750;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: bold;
+  color: #35d39a;
+}
+
+.logo span {
+  color: white;
+}
+
+nav {
+  display: flex;
+  gap: 22px;
+}
+
+nav a {
+  color: #c5d0df;
+  text-decoration: none;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+nav a:hover {
+  color: #35d39a;
+}
+
+.container {
+  width: 90%;
+  max-width: 1100px;
+  margin: 35px auto;
+}
+
+.live-label {
+  color: #35d39a;
+  font-size: 13px;
+  font-weight: bold;
+  margin-bottom: 15px;
+}
+
+.score-card {
+  background: linear-gradient(135deg, #172c47, #102038);
+  border: 1px solid #2c4565;
+  border-radius: 15px;
+  padding: 30px;
+}
+
+.match-title {
+  color: #aabbd0;
+  font-size: 14px;
+  margin-bottom: 25px;
+}
+
+.teams {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  text-align: center;
+  gap: 15px;
+}
+
+.team h2 {
+  font-size: 25px;
+  margin-bottom: 10px;
+}
+
+.score {
+  font-size: 32px;
+  font-weight: bold;
+  color: #35d39a;
+}
+
+.versus {
+  color: #8496ac;
+}
+
+.match-status {
+  text-align: center;
+  color: #35d39a;
+  margin-top: 25px;
+  font-size: 14px;
+}
+
+.section-title {
+  margin: 35px 0 18px;
+  font-size: 21px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.panel {
+  background: #132239;
+  padding: 22px;
+  border-radius: 12px;
+  border: 1px solid #263b56;
+}
+
+.panel h3 {
+  margin-bottom: 17px;
+  color: #35d39a;
+}
+
+.panel p {
+  color: #c5d0df;
+  line-height: 2;
+  font-size: 14px;
+}
+
+.ball {
+  display: inline-flex;
+  background: #263d5a;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  justify-content: center;
+  align-items: center;
+  margin: 5px;
+  font-size: 13px;
+}
+
+.ball.boundary {
+  background: #35a879;
+}
+
+.ball.wicket {
+  background: #d94e5d;
+}
+
+.action-button {
+  background: #35d39a;
+  border: none;
+  color: #08111f;
+  padding: 11px 17px;
+  border-radius: 7px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 12px;
+}
+
+.action-button:hover {
+  background: #22b982;
+}
+
+#feature-content {
+  min-height: 90px;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #8292a7;
+  border-top: 1px solid #263750;
+  margin-top: 50px;
+  font-size: 13px;
+}
+
+@media(max-width:650px) {
+  header {
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  nav {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .score-card {
+    padding: 20px 10px;
+  }
+
+  .team h2 {
+    font-size: 19px;
+  }
+
+  .score {
+    font-size: 25px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">🏏 Krik<span>buzz</span> Live</div>
+
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#commentary">Commentary</a>
+    <a href="#features">Predictions</a>
+    <a href="#features">Leaderboard</a>
+    <a href="#features">Chat</a>
+    <a href="#features">Ask AI</a>
+  </nav>
+</header>
+
+<main class="container" id="home">
+
+  <div class="live-label">● DEMO MATCH CENTRE</div>
+
+  <section class="score-card">
+    <div class="match-title">
+      INDIA AI OPEN • LIVE DEMO MATCH
+    </div>
+
+    <div class="teams">
+
+      <div class="team">
+        <h2>🇮🇳 India</h2>
+        <div class="score" id="india-score">125/3</div>
+        <p>Overs: 15.2</p>
+      </div>
+
+      <div class="versus">VS</div>
+
+      <div class="team">
+        <h2>🇦🇺 Australia</h2>
+        <div class="score">Yet to bat</div>
+        <p>First innings</p>
+      </div>
+
+    </div>
+
+    <div class="match-status">
+      ● Demo scoreboard – sample data
+    </div>
+  </section>
+
+  <h2 class="section-title" id="commentary">
+    🏏 Ball-by-Ball Commentary
+  </h2>
+
+  <div class="panel">
+    <h3>Recent Deliveries</h3>
+    <div id="balls">
+      <span class="ball">1</span>
+      <span class="ball boundary">4</span>
+      <span class="ball">0</span>
+      <span class="ball">2</span>
+      <span class="ball wicket">W</span>
+      <span class="ball boundary">6</span>
+    </div>
+    <p id="commentary-text">Waiting for the next delivery...</p>
+  </div>
+
+  <h2 class="section-title" id="features">
+    ✨ Match Features
+  </h2>
+
+  <div class="grid">
+
+    <div class="panel">
+      <h3>🎯 Run Predictions</h3>
+      <p>Predict the runs scored in the next over.</p>
+      <button class="action-button" onclick="showFeature('prediction')">
+        Make Prediction
+      </button>
+    </div>
+
+    <div class="panel">
+      <h3>🏆 Leaderboard</h3>
+      <p>Compete with other cricket fans and earn points.</p>
+      <button class="action-button" onclick="showFeature('leaderboard')">
+        View Leaderboard
+      </button>
+    </div>
+
+    <div class="panel">
+      <h3>💬 Fan Chat</h3>
+      <p>Discuss the match with other cricket fans.</p>
+      <button class="action-button" onclick="showFeature('chat')">
+        Open Chat
+      </button>
+    </div>
+
+    <div class="panel">
+      <h3>🤖 Ask the Match</h3>
+      <p>Ask AI questions about the cricket match.</p>
+      <button class="action-button" onclick="showFeature('ai')">
+        Ask AI
+      </button>
+    </div>
+
+  </div>
+
+  <section class="panel" style="margin-top:25px">
+    <h3>Feature Preview</h3>
+    <div id="feature-content">
+      <p>Select any feature above to explore it.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  © 2026 Krikbuzz Live | Built for India AI Open Round 2
+</footer>
+
+<script src="/socket.io/socket.io.js"></script>
+<script>
+
+const socket = io();
+
+socket.on("connect", () => {
+  console.log("Connected to Krikbuzz server");
+});
+
+socket.on("disconnect", () => {
+  console.log("Disconnected from server");
+});
+
+socket.on("delivery", (data) => {
+  console.log("New delivery received:", data);
+
+  // Update scoreboard
+  if (data.score) {
+    document.getElementById("india-score").textContent =
+      `${data.score.runs}/${data.score.wickets}`;
+  }
+
+  // Update recent deliveries
+  const ballsContainer = document.getElementById("balls");
+
+  const ballElement = document.createElement("span");
+  ballElement.className = "ball";
+
+  if (data.wicket) {
+    ballElement.textContent = "W";
+    ballElement.classList.add("wicket");
+  } else {
+    ballElement.textContent = data.runs;
+
+    if (data.runs === 4 || data.runs === 6) {
+      ballElement.classList.add("boundary");
+    }
+  }
+
+  ballsContainer.appendChild(ballElement);
+
+  // Keep only the latest six deliveries
+  while (ballsContainer.children.length > 6) {
+    ballsContainer.removeChild(ballsContainer.firstChild);
+  }
+
+  // Update commentary
+  let message = "";
+
+  if (data.wicket) {
+    message = `WICKET! India lose a wicket at ${data.over}.${data.ball}.`;
+  } else if (data.runs === 4) {
+    message = `FOUR! Beautiful boundary at ${data.over}.${data.ball}.`;
+  } else if (data.runs === 6) {
+    message = `SIX! Massive hit at ${data.over}.${data.ball}.`;
+  } else {
+    message = `${data.runs} run(s) scored at ${data.over}.${data.ball}.`;
+  }
+
+  document.getElementById("commentary-text").textContent = message;
+});
+
+
+function showFeature(feature) {
+  const content = document.getElementById("feature-content");
+
+  if (feature === "prediction") {
+    content.innerHTML = `
+      <p>Predict the runs for the next over.</p>
+      <button class="action-button" onclick="alert('Prediction feature is under development')">Submit prediction</button>
+    `;
+  }
+
+  if (feature === "leaderboard") {
+    content.innerHTML = `
+      <p>🏆 Leaderboard will display the top performing fans.</p>
+    `;
+  }
+
+  if (feature === "chat") {
+    content.innerHTML = `
+      <p>💬 Fan chat will allow cricket fans to communicate live.</p>
+    `;
+  }
+
+  if (feature === "ai") {
+    content.innerHTML = `
+      <p>🤖 Ask questions about the match using AI.</p>
+      <p>Example: Who is the top scorer?</p>
+    `;
+  }
+}
+let lastSeq = 0;
+
+socket.on("ball", (data) => {
+  // Prevent duplicate deliveries
+  if (data.seq <= lastSeq) return;
+  lastSeq = data.seq;
+
+  // Update scoreboard
+  const scoreElement = document.getElementById("india-score");
+  if (scoreElement) {
+    scoreElement.textContent =
+      `${data.score.runs}/${data.score.wickets}`;
+  }
+
+  // Update overs
+  const teamElement = document.querySelector(".team p");
+  if (teamElement) {
+    teamElement.textContent = `Overs: ${data.score.overs}`;
+  }
+
+  // Update run rate
+  const statusElement = document.querySelector(".match-status");
+  if (statusElement) {
+    statusElement.textContent =
+      `● LIVE | Run Rate: ${data.score.runRate}`;
+  }
+
+  // Add delivery to recent balls
+  const balls = document.getElementById("balls");
+
+  if (balls) {
+    const item = document.createElement("span");
+    item.className = "ball";
+
+    if (data.wicket) {
+      item.classList.add("wicket");
+      item.textContent = "W";
+    } else {
+      item.textContent = data.extra
+        ? (data.extra === "wide" ? "Wd" : "Nb")
+        : data.runs;
+
+      if (data.runs === 4 || data.runs === 6) {
+        item.classList.add("boundary");
+      }
+    }
+
+    balls.appendChild(item);
+
+    while (balls.children.length > 12) {
+      balls.removeChild(balls.firstChild);
+    }
+  }
+
+  // Update commentary
+  const commentary = document.getElementById("commentary-text");
+
+  if (commentary) {
+    commentary.textContent =
+      `Delivery ${data.seq}: ${
+        data.wicket ? "Wicket!" : data.runs + " runs"
+      }${data.extra ? " (" + data.extra + ")" : ""}`;
+  }
+
+  console.log("New delivery received:", data);
+});
+
+</script>
+
+</body>
+</html>
