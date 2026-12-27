@@ -279,6 +279,9 @@ footer {
       <span class="ball boundary">6</span>
     </div>
     <p id="commentary-text">Waiting for the next delivery...</p>
+    <button class="action-button" id="simulate-button" onclick="simulateNextBall()">
+  🏏 Simulate Next Ball
+</button>
   </div>
 
   <h2 class="section-title" id="features">
@@ -347,54 +350,7 @@ socket.on("disconnect", () => {
   console.log("Disconnected from server");
 });
 
-socket.on("delivery", (data) => {
-  console.log("New delivery received:", data);
 
-  // Update scoreboard
-  if (data.score) {
-    document.getElementById("india-score").textContent =
-      `${data.score.runs}/${data.score.wickets}`;
-  }
-
-  // Update recent deliveries
-  const ballsContainer = document.getElementById("balls");
-
-  const ballElement = document.createElement("span");
-  ballElement.className = "ball";
-
-  if (data.wicket) {
-    ballElement.textContent = "W";
-    ballElement.classList.add("wicket");
-  } else {
-    ballElement.textContent = data.runs;
-
-    if (data.runs === 4 || data.runs === 6) {
-      ballElement.classList.add("boundary");
-    }
-  }
-
-  ballsContainer.appendChild(ballElement);
-
-  // Keep only the latest six deliveries
-  while (ballsContainer.children.length > 6) {
-    ballsContainer.removeChild(ballsContainer.firstChild);
-  }
-
-  // Update commentary
-  let message = "";
-
-  if (data.wicket) {
-    message = `WICKET! India lose a wicket at ${data.over}.${data.ball}.`;
-  } else if (data.runs === 4) {
-    message = `FOUR! Beautiful boundary at ${data.over}.${data.ball}.`;
-  } else if (data.runs === 6) {
-    message = `SIX! Massive hit at ${data.over}.${data.ball}.`;
-  } else {
-    message = `${data.runs} run(s) scored at ${data.over}.${data.ball}.`;
-  }
-
-  document.getElementById("commentary-text").textContent = message;
-});
 
 
 function showFeature(feature) {
@@ -492,6 +448,30 @@ socket.on("ball", (data) => {
 
   console.log("New delivery received:", data);
 });
+async function simulateNextBall() {
+  const button = document.getElementById("simulate-button");
+
+  button.disabled = true;
+  button.textContent = "Generating delivery...";
+
+  try {
+    const response = await fetch("/api/matches/demo/simulate", {
+      method: "POST"
+    });
+
+    const result = await response.json();
+
+    if (!response.ok) {
+      throw new Error(result.error || result.message || "Could not generate delivery");
+    }
+
+  } catch (error) {
+    alert(error.message);
+  } finally {
+    button.disabled = false;
+    button.textContent = "🏏 Simulate Next Ball";
+  }
+}
 
 </script>
 
