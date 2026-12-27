@@ -6,3 +6,9 @@ node_modules/
 *.swo
 .DS_Store
 npm-debug.log*
+
+# Local backup files
+*.save
+
+server.js.save
+server.js.save.1
